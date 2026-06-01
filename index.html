@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva - Yuri's Gym Sprint 1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para una interfaz moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gymDark: '#090a0f',
+                        gymCard: '#12141c',
+                        gymCardHover: '#181b26',
+                        gymPrimary: '#c8ff00', // Verde limón ultra neón deportivo
+                        gymSecondary: '#00f0ff', // Cian eléctrico
+                        gymTextGray: '#94a3b8'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-lime': '0 0 20px rgba(200, 255, 0, 0.15)',
+                        'neon-cyan': '0 0 20px rgba(0, 240, 255, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(200, 255, 0, 0.35);
+            transform: translateY(-4px);
+        }
+        
+        /* Animación suave para cambio de tabs */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Barra de progreso personalizada */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #12141c;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c8ff00;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-gymDark text-white font-sans antialiased selection:bg-gymPrimary selection:text-black min-h-screen">
+
+    <!-- HEADER / HERO DE PRESENTACIÓN -->
+    <header class="relative overflow-hidden border-b border-gray-800/80 bg-gradient-to-b from-gymCard to-gymDark py-10 px-4 md:px-8">
+        <!-- Efecto decorativo de fondo -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gymPrimary/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-gymSecondary/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+            <!-- Logos y Universidad -->
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-gymCard rounded-2xl border border-gymPrimary/30 shadow-neon-lime">
+                    <svg class="w-12 h-12 text-gymPrimary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-gymPrimary uppercase">Universidad Andina del Cusco</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-gymPrimary bg-clip-text text-transparent">
+                        Yuri's Gym <span class="text-gymPrimary font-light">Management</span>
+                    </h1>
+                    <p class="text-xs text-gymTextGray mt-0.5">Ingeniería de Sistemas • Modelado de Base de Datos</p>
+                </div>
+            </div>
+
+            <!-- Badge del Equipo -->
+            <div class="bg-gymCard/80 backdrop-blur border border-gray-800 px-5 py-3 rounded-2xl flex flex-col items-end text-right">
+                <span class="text-[10px] text-gymSecondary font-bold tracking-widest uppercase">PROYECTO FINAL - SPRINT 1</span>
+                <span class="text-sm font-semibold text-white mt-0.5">Los Mohamad Ali Yantai 🥊</span>
+                <span class="text-xs text-gymTextGray mt-1">Docente: Hugo Espetia Huamanga</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVO -->
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+        
+        <!-- DASHBOARD GENERAL STATS (Estilo SaaS Premium) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-gymCard border border-gray-800/80 p-5 rounded-2xl transition-all duration-300 hover:border-gymPrimary/30">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-medium text-gymTextGray uppercase tracking-wider">Metodología</span>
+                    <span class="bg-gymPrimary/10 text-gymPrimary text-[10px] font-bold px-2.5 py-0.5 rounded-full">DESIGN THINKING</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <span class="text-2xl md:text-3xl font-black">4</span>
+                    <span class="text-xs text-gymTextGray">Fases completadas</span>
+                </div>
+                <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                    <div class="bg-gymPrimary h-full rounded-full w-full"></div>
+                </div>
+            </div>
+
+            <div class="bg-gymCard border border-gray-800/80 p-5 rounded-2xl transition-all duration-300 hover:border-gymSecondary/30">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-medium text-gymTextGray uppercase tracking-wider">Integración de IA</span>
+                    <span class="bg-gymSecondary/10 text-gymSecondary text-[10px] font-bold px-2.5 py-0.5 rounded-full">GOOGLE AI</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <span class="text-2xl md:text-3xl font-black">2</span>
+                    <span class="text-xs text-gymTextGray">IA Engine Tools</span>
+                </div>
+                <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                    <div class="bg-gymSecondary h-full rounded-full w-[100%]"></div>
+                </div>
+            </div>
+
+            <div class="bg-gymCard border border-gray-800/80 p-5 rounded-2xl transition-all duration-300 hover:border-purple-500/30">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-medium text-gymTextGray uppercase tracking-wider">Módulos Core</span>
+                    <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full">LARAVEL MVP</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <span class="text-2xl md:text-3xl font-black">5</span>
+                    <span class="text-xs text-gymTextGray">Módulos definidos</span>
+                </div>
+                <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                    <div class="bg-purple-500 h-full rounded-full w-[83%]"></div>
+                </div>
+            </div>
+
+            <div class="bg-gymCard border border-gray-800/80 p-5 rounded-2xl transition-all duration-300 hover:border-orange-500/30">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-medium text-gymTextGray uppercase tracking-wider">Integrantes</span>
+                    <span class="bg-orange-500/10 text-orange-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full">COLABORACIÓN</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <span class="text-2xl md:text-3xl font-black">100%</span>
+                    <span class="text-xs text-gymTextGray">De aporte individual</span>
+                </div>
+                <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                    <div class="bg-orange-500 h-full rounded-full w-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE PESTAÑAS (NAVEGACIÓN INTERACTIVA DE FASES) -->
+        <nav class="flex flex-wrap gap-2 mb-8 bg-gymCard/40 p-2 rounded-2xl border border-gray-800/55 sticky top-4 backdrop-blur-md z-40">
+            <button onclick="switchTab(event, 'fase1')" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold text-gymTextGray transition-all duration-300 hover:text-white bg-gymCard/30 border border-transparent active-tab" id="default-tab">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+                Fase 1: Empatizar
+            </button>
+            <button onclick="switchTab(event, 'fase2')" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold text-gymTextGray transition-all duration-300 hover:text-white bg-gymCard/30 border border-transparent">
+                <i data-lucide="git-branch" class="w-4 h-4"></i>
+                Fase 2: Idear
+            </button>
+            <button onclick="switchTab(event, 'fase3')" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold text-gymTextGray transition-all duration-300 hover:text-white bg-gymCard/30 border border-transparent">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                Fase 3: Stitchs & AI
+            </button>
+            <button onclick="switchTab(event, 'fase4')" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold text-gymTextGray transition-all duration-300 hover:text-white bg-gymCard/30 border border-transparent">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                Fase 4: El Entregable
+            </button>
+            <button onclick="switchTab(event, 'equipo')" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold text-gymTextGray transition-all duration-300 hover:text-white bg-gymCard/30 border border-transparent">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Nosotros
+            </button>
+        </nav>
+
+        <!-- SECCIÓN 1: EMPATIZAR Y DEFINIR -->
+        <section id="fase1" class="tab-content active space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Columna Izquierda: Introducción y Hallazgos -->
+                <div class="lg:col-span-1 flex flex-col justify-between bg-gymCard p-6 rounded-3xl border border-gray-800">
+                    <div>
+                        <div class="p-2 bg-gymPrimary/10 border border-gymPrimary/20 rounded-xl w-fit">
+                            <i data-lucide="info" class="w-6 h-6 text-gymPrimary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mt-4 text-white">El Origen de Yuri's Gym</h3>
+                        <p class="text-gymTextGray text-sm mt-3 leading-relaxed">
+                            El proyecto nace ante la apremiante necesidad de digitalizar y automatizar los procesos operativos de un gimnasio en crecimiento, que gestionaba socios e inventarios mediante papel, lápiz y hojas de cálculo desordenadas.
+                        </p>
+                    </div>
+
+                    <!-- Cuadro de Alertas de Entrevistas -->
+                    <div class="mt-6 pt-6 border-t border-gray-800 space-y-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gymSecondary">Hallazgos Clave</span>
+                        <div class="flex items-start gap-3 bg-gymDark/40 p-3 rounded-xl border border-gray-800">
+                            <i data-lucide="bell" class="w-5 h-5 text-gymSecondary mt-0.5"></i>
+                            <p class="text-xs text-gymTextGray"><strong>Alertas Automatizadas:</strong> Vitales para evitar vencimientos fantasmas de membresía.</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-gymDark/40 p-3 rounded-xl border border-gray-800">
+                            <i data-lucide="package-search" class="w-5 h-5 text-gymSecondary mt-0.5"></i>
+                            <p class="text-xs text-gymTextGray"><strong>Control en Vivo:</strong> Urgente necesidad de saber el stock actual de suplementos de manera veloz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Centro: User Persona Interactiva -->
+                <div class="lg:col-span-1 bg-gymCard p-6 rounded-3xl border border-gray-800 relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gymSecondary/5 rounded-full blur-xl"></div>
+                    
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <!-- Avatar Ficticio SVG -->
+                            <div class="w-12 h-12 bg-gradient-to-tr from-gymPrimary to-gymSecondary rounded-full flex items-center justify-center font-bold text-black text-lg">
+                                CM
+                            </div>
+                            <div>
+                                <h4 class="text-md font-bold text-white">Carlos Mamani</h4>
+                                <p class="text-xs text-gymTextGray">34 años | Administrador y Recepcionista</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-3">
+                            <div class="p-3 bg-gymDark/50 rounded-xl border border-gray-800/80">
+                                <span class="text-[10px] font-bold text-gymPrimary uppercase tracking-wider block mb-1">Motivaciones</span>
+                                <p class="text-xs text-gymTextGray leading-normal">Quiere el control absoluto del gimnasio en una sola pantalla móvil o desktop sin depender de agendas físicas.</p>
+                            </div>
+                            <div class="p-3 bg-gymDark/50 rounded-xl border border-gray-800/80">
+                                <span class="text-[10px] font-bold text-red-400 uppercase tracking-wider block mb-1">Frustraciones</span>
+                                <p class="text-xs text-gymTextGray leading-normal">Pérdida continua de registros, cobros erróneos, no conocer la cantidad real de socios activos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 flex justify-between items-center text-xs">
+                        <span class="text-gymTextGray">Nivel Digital:</span>
+                        <span class="text-gymSecondary font-semibold">Intermedio (Excel/WhatsApp)</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Problem Statement & Tarjeta Yuri -->
+                <div class="lg:col-span-1 bg-gradient-to-br from-gymCard to-gymDark p-6 rounded-3xl border border-gymPrimary/20 flex flex-col justify-between shadow-neon-lime">
+                    <div>
+                        <div class="flex items-center gap-2 text-gymPrimary mb-4">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider">Problem Statement</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white leading-snug">
+                            ¿Por qué urge un cambio en Yuri's Gym?
+                        </h3>
+                        <!-- Globo de diálogo del problema -->
+                        <div class="mt-4 bg-gymDark/60 border border-gray-800 p-4 rounded-2xl relative">
+                            <p class="text-xs text-gymTextGray italic leading-relaxed">
+                                "Yuri necesita una forma de gestionar inscripciones, inventario y ventas de manera centralizada y ágil, porque actualmente el control manual en cuadernos y hojas de cálculo genera errores de cobro, pérdida de información crítica y severas demoras en la atención al cliente."
+                            </p>
+                            <span class="absolute -bottom-2 left-6 w-4 h-4 bg-gymDark/60 border-r border-b border-gray-800 transform rotate-45"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-gymPrimary"></i>
+                        <p class="text-xs text-gymTextGray">El 84% de las fallas de cuadre se originaban en los picos de aforo matutino/vespertino.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACORDEÓN INTERACTIVO: ENTREVISTAS -->
+            <div class="bg-gymCard rounded-3xl border border-gray-800 p-6">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="message-square" class="text-gymSecondary w-5 h-5"></i>
+                    Voces del Negocio (Entrevistas de Campo)
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gymDark/40 p-5 rounded-2xl border border-gray-800 transition-all hover:border-gray-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-gymPrimary uppercase tracking-wider">Perspectiva Administrador</span>
+                            <span class="text-xs text-gymTextGray">Dueño/Encargado</span>
+                        </div>
+                        <p class="text-xs text-gymTextGray italic leading-relaxed">
+                            "Llevamos el control de los socios en un cuaderno y en Excel. Cuando hay muchos inscritos, es fácil cometer errores: olvidamos avisar a los que se les vence la membresía o nos damos cuenta tarde de que un producto está por agotarse."
+                        </p>
+                    </div>
+
+                    <div class="bg-gymDark/40 p-5 rounded-2xl border border-gray-800 transition-all hover:border-gray-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-gymSecondary uppercase tracking-wider">Perspectiva Recepcionista</span>
+                            <span class="text-xs text-gymTextGray">Cajero / Operador</span>
+                        </div>
+                        <p class="text-xs text-gymTextGray italic leading-relaxed">
+                            "A veces el cliente llega, dice que ya pagó, pero no tenemos cómo verificarlo rápido. También es complicado cuando quiero saber cuánto se vendió en el día sin revisar todo el cuaderno."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: IDEAR -->
+        <section id="fase2" class="tab-content space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Columna Izquierda: Lluvia de Ideas en Post-Its Digitales -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-gymCard p-6 rounded-3xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Brainstorming de Módulos (Lluvia de Ideas)</h3>
+                                <p class="text-xs text-gymTextGray">Hitos definidos que se integrarán en el MVP de Laravel</p>
+                            </div>
+                            <a href="https://los-mohamed-all-yantai.github.io/LLuvia-de-ideas-proyecto3.1/" target="_blank" class="text-xs text-gymPrimary border border-gymPrimary/30 bg-gymPrimary/5 hover:bg-gymPrimary hover:text-black transition-all px-3 py-1.5 rounded-xl font-bold flex items-center gap-1">
+                                Ver Web Github <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        <!-- Post-Its Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Post-It Clientes -->
+                            <div class="bg-[#1e1e16] border-l-4 border-yellow-400 p-4 rounded-xl flex flex-col justify-between h-48 transition-transform hover:-translate-y-1">
+                                <div>
+                                    <h4 class="text-xs font-bold text-yellow-400 uppercase tracking-widest">SOCIOS / CLIENTES</h4>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Registro ágil, renovación, alertas nativas de vencimiento, asignación de rutinas y control de asistencia.</p>
+                                </div>
+                                <span class="text-[9px] text-yellow-400/80 font-mono text-right">MÓDULO 01</span>
+                            </div>
+
+                            <!-- Post-It Inventario -->
+                            <div class="bg-[#131d1e] border-l-4 border-gymSecondary p-4 rounded-xl flex flex-col justify-between h-48 transition-transform hover:-translate-y-1">
+                                <div>
+                                    <h4 class="text-xs font-bold text-gymSecondary uppercase tracking-widest">STOCK & PRODUCTOS</h4>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Registro de suplementación, alertas visuales de stock bajo y control estricto de entradas/salidas.</p>
+                                </div>
+                                <span class="text-[9px] text-gymSecondary/80 font-mono text-right">MÓDULO 02</span>
+                            </div>
+
+                            <!-- Post-It Ventas -->
+                            <div class="bg-[#1c1421] border-l-4 border-purple-400 p-4 rounded-xl flex flex-col justify-between h-48 transition-transform hover:-translate-y-1">
+                                <div>
+                                    <h4 class="text-xs font-bold text-purple-400 uppercase tracking-widest">PUNTO DE VENTA (POS)</h4>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Venta directa de membresías y suplementos, resumen de caja diario en vivo y generación de comprobantes.</p>
+                                </div>
+                                <span class="text-[9px] text-purple-400/80 font-mono text-right">MÓDULO 03</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Mapa de Navegación del Sitio -->
+                <div class="lg:col-span-1 bg-gymCard p-6 rounded-3xl border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2">Mapa de Navegación</h3>
+                        <p class="text-xs text-gymTextGray leading-relaxed mb-4">
+                            Arquitectura modular diseñada para que la recepcionista no requiera más de tres clicks para cualquier acción esencial.
+                        </p>
+
+                        <!-- Árbol de navegación visual -->
+                        <div class="space-y-2 text-xs font-semibold">
+                            <div class="flex items-center gap-2 bg-gymDark/60 p-2.5 rounded-xl border border-gray-800">
+                                <span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                                <span class="text-white">Portal de Acceso (Login)</span>
+                            </div>
+                            <div class="ml-4 pl-3 border-l-2 border-gray-800 space-y-2">
+                                <div class="flex items-center gap-2 bg-gymDark/30 p-2 rounded-lg border border-gray-800/50">
+                                    <span class="w-2 h-2 bg-gymPrimary rounded-full"></span>
+                                    <span class="text-gymTextGray">Dashboard Principal KPI</span>
+                                </div>
+                                <div class="ml-4 pl-3 border-l border-gray-800 space-y-1.5">
+                                    <div class="text-gymTextGray/90 flex items-center gap-1.5">
+                                        <i data-lucide="corner-down-right" class="w-3 h-3 text-gymPrimary"></i> Control Socios
+                                    </div>
+                                    <div class="text-gymTextGray/90 flex items-center gap-1.5">
+                                        <i data-lucide="corner-down-right" class="w-3 h-3 text-gymPrimary"></i> Almacén de Suplementos
+                                    </div>
+                                    <div class="text-gymTextGray/90 flex items-center gap-1.5">
+                                        <i data-lucide="corner-down-right" class="w-3 h-3 text-gymPrimary"></i> Caja POS Diaria
+                                    </div>
+                                    <div class="text-gymTextGray/90 flex items-center gap-1.5">
+                                        <i data-lucide="corner-down-right" class="w-3 h-3 text-gymPrimary"></i> Reportes Avanzados
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-800 text-xs flex justify-between items-center">
+                        <span class="text-gymTextGray">Nivel de profundidad:</span>
+                        <span class="text-gymSecondary font-bold">2 niveles máx.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PROTOTIPADO CON INTELIGENCIA ARTIFICIAL -->
+        <section id="fase3" class="tab-content space-y-8">
+            <div class="bg-gymCard p-6 rounded-3xl border border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-white">Ingeniería de Prompts en Google Stitchs & AI Studio</h3>
+                        <p class="text-xs text-gymTextGray">Uso de metodologías estructuradas para obtener boilerplates limpios y listos para producción</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="bg-[#12141c] border border-gymPrimary/30 text-gymPrimary text-xs px-3 py-1 rounded-xl font-semibold">
+                            Gemini 2.5 Flash
+                        </span>
+                        <span class="bg-[#12141c] border border-gymSecondary/30 text-gymSecondary text-xs px-3 py-1 rounded-xl font-semibold">
+                            Tailwind Active CSS
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tabs de prompts internos interactivos -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Prompt 1 CARD -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-yellow-400/10 text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-lg uppercase">Prompt #1: Stitchs Layout</span>
+                                <i data-lucide="terminal" class="w-4 h-4 text-gymTextGray"></i>
+                            </div>
+                            <p class="text-xs text-gymTextGray leading-relaxed font-mono bg-gymCard/60 p-3 rounded-xl border border-gray-800/80 min-h-[140px] max-h-[140px] overflow-y-auto custom-scroll">
+                                "Contexto: Actúas como un Arquitecto de Software Fullstack y Diseñador de UI/UX Senior. Objetivo: Diseñar una UI limpia, moderna (estilo SaaS) y de alta legibilidad... Módulo de control de acceso rápido, panel de métricas generales, paleta híbrida."
+                            </p>
+                        </div>
+                        <button onclick="copyPrompt(1)" class="w-full mt-4 bg-gymCard hover:bg-gymPrimary hover:text-black text-xs font-semibold py-2 rounded-xl border border-gray-800 transition-all flex items-center justify-center gap-1.5" id="btn-copy-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Prompt Base
+                        </button>
+                    </div>
+
+                    <!-- Prompt 2 CARD -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-gymSecondary/10 text-gymSecondary text-[10px] font-bold px-2 py-0.5 rounded-lg uppercase">Prompt #2: ERP POS Core</span>
+                                <i data-lucide="database" class="w-4 h-4 text-gymTextGray"></i>
+                            </div>
+                            <p class="text-xs text-gymTextGray leading-relaxed font-mono bg-gymCard/60 p-3 rounded-xl border border-gray-800/80 min-h-[140px] max-h-[140px] overflow-y-auto custom-scroll">
+                                "Contexto: Actúas como un Ingeniero de Software Senior experto en sistemas ERP para centros de entrenamiento. Objetivo: Crear interfaz intuitiva para inscribir y pagar... Tabla de control de deudores, estados de botones, código base HTML/Tailwind CSS."
+                            </p>
+                        </div>
+                        <button onclick="copyPrompt(2)" class="w-full mt-4 bg-gymCard hover:bg-gymSecondary hover:text-black text-xs font-semibold py-2 rounded-xl border border-gray-800 transition-all flex items-center justify-center gap-1.5" id="btn-copy-2">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Prompt Base
+                        </button>
+                    </div>
+
+                    <!-- Prompt 3 CARD -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-purple-400/10 text-purple-400 text-[10px] font-bold px-2 py-0.5 rounded-lg uppercase">Prompt #3: Definición AI Studio</span>
+                                <i data-lucide="cpu" class="w-4 h-4 text-gymTextGray"></i>
+                            </div>
+                            <p class="text-xs text-gymTextGray leading-relaxed font-mono bg-gymCard/60 p-3 rounded-xl border border-gray-800/80 min-h-[140px] max-h-[140px] overflow-y-auto custom-scroll">
+                                "Contexto: Actúas como un Diseñador UX/UI especializado en aplicaciones móviles y Web Apps... Objetivo: Diseñar una interfaz 'Mobile-First' que los socios utilicen para ver su progreso... Pantalla de rutina diaria, QR de acceso y gráficos de evolución."
+                            </p>
+                        </div>
+                        <button onclick="copyPrompt(3)" class="w-full mt-4 bg-gymCard hover:bg-purple-500 hover:text-white text-xs font-semibold py-2 rounded-xl border border-gray-800 transition-all flex items-center justify-center gap-1.5" id="btn-copy-3">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Prompt Base
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explicación del prompt definitivo para AI Studio -->
+                <div class="mt-8 pt-6 border-t border-gray-800/80">
+                    <div class="bg-gradient-to-r from-[#12141c] to-[#090a0f] p-6 rounded-2xl border border-gymPrimary/20">
+                        <h4 class="text-sm font-bold text-gymPrimary uppercase tracking-wider mb-2">Prompt Definitivo Utilizado</h4>
+                        <p class="text-xs text-gymTextGray leading-relaxed">
+                            Para Google AI Studio, se diseñó un <strong class="text-white">System Prompt</strong> meticuloso enfocado en que el LLM actuara como un generador estructurado de código, indicando la arquitectura de layouts (Grid), componentes lógicos interactivos de negocio y directrices precisas de diseño y UX con Tailwind CSS (Paletas oscuras con acento deportivo neón).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: EL ENTREGABLE SPRINT 1 -->
+        <section id="fase4" class="tab-content space-y-8">
+            <!-- Simulación Visual del Dashboard Realizado (POS & Control) -->
+            <div class="bg-gymCard p-6 rounded-3xl border border-gray-800 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-gymPrimary/5 rounded-full blur-3xl -z-10"></div>
+                
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 pb-6 border-b border-gray-800">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+                            <h3 class="text-xl font-black text-white">Yuri's Gym POS & Dashboard</h3>
+                        </div>
+                        <p class="text-xs text-gymTextGray mt-1">Interfáz final generada en base a la migración completa del prototipo conceptual de Stitchs</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <span class="text-[10px] text-gymTextGray block">Fecha de Sincronización</span>
+                            <span class="text-xs text-gymSecondary font-bold">En tiempo real • Actualizado</span>
+                        </div>
+                        <div class="p-2.5 bg-gymDark border border-gray-800 rounded-xl">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 text-gymSecondary animate-spin"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI Mockup Interno -->
+                <div class="bg-gymDark rounded-2xl border border-gray-800 overflow-hidden">
+                    <!-- Top bar de la simulación de software -->
+                    <div class="bg-[#12141c] px-4 py-3 border-b border-gray-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500 block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500 block"></span>
+                            </div>
+                            <span class="text-[11px] text-gymTextGray font-mono ml-2">https://yurisgym-app.test/dashboard</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] text-gymPrimary bg-gymPrimary/10 px-2 py-0.5 rounded-full font-bold">Admin: Carlos Mamani</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenido del Dashboard Simulador -->
+                    <div class="p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+                        <!-- Lado izquierdo: Navegación del ERP simulado -->
+                        <div class="lg:col-span-1 space-y-4">
+                            <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800">
+                                <span class="text-[10px] font-bold text-gymTextGray uppercase tracking-widest block mb-3">Escritorio</span>
+                                <ul class="space-y-2 text-xs">
+                                    <li class="flex items-center gap-2 text-gymPrimary bg-gymPrimary/5 p-2 rounded-lg font-bold border border-gymPrimary/20">
+                                        <i data-lucide="layout-grid" class="w-4 h-4"></i> Panel de Control
+                                    </li>
+                                    <li class="flex items-center gap-2 text-gymTextGray p-2 rounded-lg hover:bg-gymCard/40 transition">
+                                        <i data-lucide="users" class="w-4 h-4"></i> Directorio de Socios
+                                    </li>
+                                    <li class="flex items-center gap-2 text-gymTextGray p-2 rounded-lg hover:bg-gymCard/40 transition">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i> Control de Asistencia
+                                    </li>
+                                    <li class="flex items-center gap-2 text-gymTextGray p-2 rounded-lg hover:bg-gymCard/40 transition">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i> Punto de Venta (POS)
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800">
+                                <span class="text-[10px] font-bold text-gymTextGray uppercase tracking-widest block mb-2">Inventario Crítico</span>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="text-gymTextGray">Whey Protein Gold</span>
+                                        <span class="text-red-400 bg-red-400/10 px-1.5 py-0.5 rounded text-[10px] font-mono">2 can.</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="text-gymTextGray">Creatina Monohidratada</span>
+                                        <span class="text-yellow-400 bg-yellow-400/10 px-1.5 py-0.5 rounded text-[10px] font-mono">5 can.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado derecho: Área de trabajo principal del simulador -->
+                        <div class="lg:col-span-3 space-y-6">
+                            <!-- Cards rápidas -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800 text-center">
+                                    <span class="text-[10px] text-gymTextGray uppercase block">Socios Totales</span>
+                                    <span class="text-xl font-bold text-white block mt-1">4 Socios</span>
+                                </div>
+                                <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800 text-center">
+                                    <span class="text-[10px] text-gymTextGray uppercase block">S. Activos</span>
+                                    <span class="text-xl font-bold text-gymPrimary block mt-1">3 Activos</span>
+                                </div>
+                                <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800 text-center">
+                                    <span class="text-[10px] text-gymTextGray uppercase block">S. Retirados</span>
+                                    <span class="text-xl font-bold text-red-400 block mt-1">1 Retirado</span>
+                                </div>
+                                <div class="bg-[#12141c] p-4 rounded-xl border border-gray-800 text-center">
+                                    <span class="text-[10px] text-gymTextGray uppercase block">Ingresos del Día</span>
+                                    <span class="text-xl font-bold text-gymSecondary block mt-1">S/. 120.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Gráfico de aforo interactivo animado -->
+                            <div class="bg-[#12141c] p-5 rounded-xl border border-gray-800">
+                                <div class="flex justify-between items-center mb-4">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-white">Tráfico y Aforo de Socios en Tiempo Real</h4>
+                                        <p class="text-[10px] text-gymTextGray">Control de horas pico para optimización de entrenadores en sala</p>
+                                    </div>
+                                    <span class="bg-gymSecondary/10 text-gymSecondary text-[10px] font-bold px-2 py-0.5 rounded">Promedio Mensual</span>
+                                </div>
+
+                                <!-- Gráfico SVG Animado -->
+                                <div class="relative pt-2 h-44 w-full">
+                                    <svg viewBox="0 0 400 150" class="w-full h-full">
+                                        <!-- Grid Lines -->
+                                        <line x1="0" y1="30" x2="400" y2="30" stroke="#1f2937" stroke-dasharray="3,3" />
+                                        <line x1="0" y1="75" x2="400" y2="75" stroke="#1f2937" stroke-dasharray="3,3" />
+                                        <line x1="0" y1="120" x2="400" y2="120" stroke="#1f2937" stroke-dasharray="3,3" />
+                                        
+                                        <!-- Gradient de relleno -->
+                                        <defs>
+                                            <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.25" />
+                                                <stop offset="100%" stop-color="#c8ff00" stop-opacity="0" />
+                                            </linearGradient>
+                                        </defs>
+
+                                        <!-- Fill Area -->
+                                        <path d="M 0 150 L 50 110 L 100 125 L 150 60 L 200 45 L 250 85 L 300 115 L 350 40 L 400 150 Z" fill="url(#chartGradient)" />
+
+                                        <!-- Línea de Tendencia -->
+                                        <path d="M 0 150 L 50 110 L 100 125 L 150 60 L 200 45 L 250 85 L 300 115 L 350 40 L 400 10" 
+                                              fill="none" stroke="#c8ff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                              class="path-animation" />
+
+                                        <!-- Puntos clave intermitentes -->
+                                        <circle cx="200" cy="45" r="4" fill="#00f0ff" class="animate-pulse" />
+                                        <circle cx="350" cy="40" r="4" fill="#00f0ff" class="animate-pulse" />
+                                    </svg>
+                                    
+                                    <!-- Etiquetas del eje X -->
+                                    <div class="flex justify-between text-[9px] text-gymTextGray mt-2 px-1">
+                                        <span>06:00 AM</span>
+                                        <span>09:00 AM</span>
+                                        <span>12:00 PM</span>
+                                        <span>04:00 PM</span>
+                                        <span>07:00 PM</span>
+                                        <span>10:00 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: EQUIPO (NOSOTROS) -->
+        <section id="equipo" class="tab-content space-y-8">
+            <div class="bg-gymCard p-8 rounded-3xl border border-gray-800 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-80 h-80 bg-gymSecondary/5 rounded-full blur-3xl -z-10"></div>
+                <div class="absolute bottom-0 right-0 w-80 h-80 bg-gymPrimary/5 rounded-full blur-3xl -z-10"></div>
+
+                <span class="bg-gymPrimary/10 border border-gymPrimary/30 text-gymPrimary text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-widest">
+                    Los Mohamad Ali Yantai
+                </span>
+                <h3 class="text-2xl md:text-3xl font-black mt-4 mb-2 text-white">Nuestra Fuerza de Trabajo</h3>
+                <p class="text-xs text-gymTextGray max-w-xl mx-auto leading-relaxed mb-8">
+                    Equipo de ingeniería comprometido con el diseño de base de datos eficiente y escalable para Yuri's Gym.
+                </p>
+
+                <!-- Grid de Integrantes con foto placeholder deportiva -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Integrante 1 -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 transition duration-300 hover:border-gymPrimary/30 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-gradient-to-tr from-[#12141c] to-gymPrimary rounded-full flex items-center justify-center border border-gray-800 mb-4 font-black text-black">
+                            AM
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Aldhair Emerson Mamani</h4>
+                        <span class="text-[10px] text-gymPrimary bg-gymPrimary/10 px-2 py-0.5 rounded-full mt-2 font-mono">SM - 100% Contribución</span>
+                    </div>
+
+                    <!-- Integrante 2 -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 transition duration-300 hover:border-gymPrimary/30 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-gradient-to-tr from-[#12141c] to-gymSecondary rounded-full flex items-center justify-center border border-gray-800 mb-4 font-black text-black">
+                            GQ
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Gianfrando Maximiliano</h4>
+                        <span class="text-[10px] text-gymSecondary bg-gymSecondary/10 px-2 py-0.5 rounded-full mt-2 font-mono">Core Dev - 100% Contribución</span>
+                    </div>
+
+                    <!-- Integrante 3 -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 transition duration-300 hover:border-gymPrimary/30 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-gradient-to-tr from-[#12141c] to-purple-500 rounded-full flex items-center justify-center border border-gray-800 mb-4 font-black text-white">
+                            BQ
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Bastian Nefi Quipo</h4>
+                        <span class="text-[10px] text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full mt-2 font-mono">DB Architect - 100% Contribución</span>
+                    </div>
+
+                    <!-- Integrante 4 -->
+                    <div class="bg-gymDark p-5 rounded-2xl border border-gray-800 transition duration-300 hover:border-gymPrimary/30 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-gradient-to-tr from-[#12141c] to-orange-500 rounded-full flex items-center justify-center border border-gray-800 mb-4 font-black text-white">
+                            FP
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Frank Puma Ucharo</h4>
+                        <span class="text-[10px] text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-full mt-2 font-mono">UX Analyst - 100% Contribución</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CON ENLACES Y BIBLIOGRAFÍA -->
+    <footer class="bg-[#0c0d12] border-t border-gray-800 py-8 px-4 md:px-8 mt-16 text-xs text-gymTextGray text-center">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 Yuri's Gym Web Suite. Creado por estudiantes de la Escuela Profesional de Ingeniería de Sistemas UAC.</p>
+            <div class="flex gap-4">
+                <a href="https://los-mohamed-all-yantai.github.io/LLuvia-de-ideas-proyecto3.1/" target="_blank" class="hover:text-gymPrimary transition flex items-center gap-1">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Lluvia de Ideas
+                </a>
+                <span>|</span>
+                <span class="text-white font-mono">Sprint 1 Aprobado</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE INTERACTIVIDAD & CONTROLES JS -->
+    <script>
+        // Inicializar Iconos Lucide
+        lucide.createIcons();
+
+        // Control de Tabs
+        function switchTab(evt, tabName) {
+            // Ocultar todos los contenidos de pestaña
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            // Remover clase activa de todos los botones de pestaña
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("bg-gymPrimary", "text-black", "shadow-neon-lime", "border-gymPrimary/40");
+                tabButtons[i].classList.add("bg-gymCard/30", "text-gymTextGray", "border-transparent");
+            }
+
+            // Mostrar el contenido de la pestaña actual
+            document.getElementById(tabName).classList.add("active");
+
+            // Añadir estilos activos al botón presionado
+            if (evt) {
+                evt.currentTarget.classList.remove("bg-gymCard/30", "text-gymTextGray", "border-transparent");
+                evt.currentTarget.classList.add("bg-gymPrimary", "text-black", "shadow-neon-lime", "border-gymPrimary/40");
+            }
+        }
+
+        // Dejar activa la primera pestaña al arrancar
+        document.getElementById("default-tab").click();
+
+        // Función interactiva de copiado de prompts con retroalimentación visual (Clipboard API adaptada)
+        function copyPrompt(num) {
+            let promptText = "";
+            const btn = document.getElementById(`btn-copy-${num}`);
+            
+            if (num === 1) {
+                promptText = "Contexto: Actúas como un Arquitecto de Software Fullstack y Diseñador de UI/UX Senior. Objetivo: Diseñar una UI limpia, moderna (estilo SaaS) y de alta legibilidad... Módulo de control de acceso rápido, panel de métricas generales, paleta híbrida.";
+            } else if (num === 2) {
+                promptText = "Contexto: Actúas como un Ingeniero de Software Senior experto en sistemas ERP para centros de entrenamiento. Objetivo: Crear interfaz intuitiva para inscribir y pagar... Tabla de control de deudores, estados de botones, código base HTML/Tailwind CSS.";
+            } else if (num === 3) {
+                promptText = "Contexto: Actúas como un Diseñador UX/UI especializado en aplicaciones móviles y Web Apps... Objetivo: Diseñar una interfaz 'Mobile-First' que los socios utilicen para ver su progreso... Pantalla de rutina diaria, QR de acceso y gráficos de evolución.";
+            }
+
+            // Crear área de texto oculta para garantizar copiado seguro en entornos embebidos / iframe
+            const el = document.createElement('textarea');
+            el.value = promptText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            // Retroalimentación visual interactiva temporal
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> ¡Copiado con Éxito!`;
+            btn.classList.remove("bg-gymCard");
+            btn.classList.add("bg-green-500", "text-black");
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove("bg-green-500", "text-black");
+                btn.classList.add("bg-gymCard");
+                lucide.createIcons();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
